@@ -6,6 +6,9 @@ import (
 )
 
 func Test_integration_spider_arena(t *testing.T) {
+	if testing.Short() {
+		t.Skip("skipping integration test in short mode")
+	}
 	result, err := Spider(http.DefaultClient, ARENA)
 
 	if len(result) <= 0 {
@@ -18,6 +21,9 @@ func Test_integration_spider_arena(t *testing.T) {
 }
 
 func Test_integration_spider_hall(t *testing.T) {
+	if testing.Short() {
+		t.Skip("skipping integration test in short mode")
+	}
 	result, err := Spider(http.DefaultClient, HALL)
 
 	if len(result) <= 0 {

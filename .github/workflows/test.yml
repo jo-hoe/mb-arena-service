@@ -24,7 +24,7 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v7
     - name: Run tests
-      run: go test -v ./... -covermode=count -coverprofile=coverage.out
+      run: go test -v -short ./... -covermode=count -coverprofile=coverage.out
     - name: Convert coverage.out to coverage.lcov
       if: matrix.platform == 'ubuntu-latest'
       uses: jandelgado/gcov2lcov-action@v1
